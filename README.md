@@ -1,83 +1,73 @@
 # ☁️ Cloud Journey
 
-> From IT Support at Ford Otosan → Cloud Administrator/Engineer by end of 2026
+Hands-on Azure learning journey — from theory to production-ready labs.
 
-Bu repo, IT Çözüm Merkezi'nden Cloud Engineer'a geçiş yolculuğumu belgeler.  
-Odak: **Azure**, **Linux**, **Docker**, **Infrastructure as Code**, **Automation**.
-
----
-
-## 🎯 Hedefler
-
-- ✅ 2026 Q4: **AZ-900** sertifikası
-- 🔄 2026 Q4: **AZ-104** çalışmaya başla
-- 🎯 2027 Q1: **Azure Administrator** rolüne geçiş
-- 🚀 2027 Q2: n8n + AI otomasyonlarını ikinci gelir kaynağına dönüştür
+Bu repo, Azure kavramlarını hands-on öğrenirken tuttuğum notları,
+karşılaştığım problemleri ve çözüm yollarını belgeler.
 
 ---
 
-## 📅 Timeline
+## 🎯 Öğrenme Hedefleri
 
-### Hafta 1 — İlk Üs Kuruldu (14–15 Temmuz 2026)
-
-**Operation Phoenix** başlangıcı. İlk hafta görevleri tamamlandı.
-
-**Yapılanlar:**
-- Azure Resource Group oluşturuldu (`rg-eeymurte-test`)
-- Virtual Network + Subnet konfigürasyonu (`10.0.0.0/16`, `10.0.0.0/24`)
-- Network Security Group kuralları (SSH 22, HTTP 80, n8n 5678)
-- Ubuntu 24.04 LTS VM (Standard_B2s, West Europe, Zone 1)
-- SSH key yönetimi (Azure stored key, `.pem` local)
-- Docker CE kurulumu (GPG, repo, containerd)
-- n8n container port 80 mapping (`-p 80:5678`)
-- İlk n8n workflow: Manual trigger → Edit Fields → Success ✅
-
-**Öğrenilenler:**
-- Cattle vs pets felsefesi — bozuk VM'i tamir etme, yenisini kur
-- Azure CLI (`az vm run-command`, `az resource delete`)
-- Extension deadlock troubleshooting (`AzureMonitorLinuxAgent`, `ChangeTracking-Linux`)
-- SSH banner exchange debug (`ssh -v`, `nc -zv`)
-- Enterprise subscription policy'lerinin VM size seçimini etkilemesi (B1s → B2s)
-- `N8N_SECURE_COOKIE=false` — HTTPS olmadan development modu
-
-**Kullanılan Teknolojiler:**
-- Azure Portal + Cloud Shell + `az` CLI
-- macOS Terminal (zsh), SSH, `curl`, `nc`
-- Ubuntu 24.04 LTS, systemd, apt
-- Docker CE 27.x
-- n8n (self-hosted)
+- 📚 **2026 Q4:** AZ-900 Azure Fundamentals sertifikası
+- 📚 **2027 Q1:** AZ-104 Azure Administrator konularını derinlemesine çalışma
+- 🐳 Docker + containerization pratiği
+- 🔧 Infrastructure as Code temelleri
+- 🤖 n8n ile workflow automation
 
 ---
 
-## 🧠 Reflection
+## 📅 Weekly Progress
 
-İlk 48 saatte teori değil, **acı çekerek** öğrenmenin gücünü gördüm.  
-Extension deadlock, SSH banner exchange, VM Agent teşhisi — kitaplarda yazmayan gerçek dünya senaryoları.
+### Week 01 — Foundation Lab (Temmuz 2026)
 
-Cloud Engineer olmak, portal düğmelerine basmayı bilmek değil,  
-**"portal yalan söylediğinde ARM API'ye danışabilmek."**
+**Kurulum:**
+- Azure Resource Group, VNet, Subnet, NSG
+- Ubuntu 24.04 LTS VM (Standard_B2s, West Europe)
+- SSH key management + hardening
+- Docker CE + n8n container deployment
+- İlk n8n workflow
+
+**Öğrenilen Kavramlar:**
+- Azure Resource Manager hierarchy (RG → VNet → Subnet → NIC → VM)
+- NSG rule priorities ve inbound/outbound traffic mantığı
+- "Cattle vs Pets" felsefesi
+- Extension lifecycle ve troubleshooting
+- Azure CLI ile SSH alternatifleri (`az vm run-command`)
+
+📁 Detaylı notlar: ./week-01/
 
 ---
 
-## 🛠️ Skills Being Developed
+## 🛠️ Kullanılan Teknolojiler
 
-| Kategori | Araç/Konu |
-|----------|-----------|
-| Cloud | Azure Resource Manager, VNet, NSG, VM lifecycle |
-| Linux | Ubuntu Server, systemd, apt, SSH, permissions |
-| Container | Docker, volume management, port mapping |
-| CLI | `az`, `bash`, `zsh` |
-| Automation | n8n workflows, planned AI integration |
-| Troubleshooting | Serial console, boot diagnostics, network debug |
+| Kategori | Araçlar |
+|----------|---------|
+| Cloud | Microsoft Azure |
+| OS | Ubuntu 24.04 LTS |
+| Container | Docker CE, containerd |
+| CLI | Azure CLI (`az`), Cloud Shell |
+| Automation | n8n (self-hosted) |
+| Documentation | Markdown, GitHub |
+
+---
+
+## 🧠 Learning Philosophy
+
+> "Read → do → break → fix" döngüsü.  
+> Not okumak yerine kaynak kurup bozup düzeltmek,  
+> her konuyu 10 kat kalıcı yapıyor.
+
+Bu repo bir **learning in public** projesi — her hafta ilerlemem burada.
 
 ---
 
 ## 📌 Coming Up
 
-- Hafta 2: Storage Account + Blob backup for n8n data
-- Hafta 3: AZ-900 çalışmaya başla + practice tests
-- Hafta 4: n8n'de ilk gerçek automation (Reddit → OpenAI → Telegram)
+- Week 02: Azure Storage Account + Blob backup
+- Week 03: AZ-900 practice + hands-on labs
+- Week 04: n8n workflow automation projeleri
 
 ---
 
-**Contact:** Enes Eymürtepe | IT Support @ Ford Otosan | LinkedIn: [profil linkin]
+**License:** MIT (educational use)
